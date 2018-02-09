@@ -1,0 +1,2 @@
+Factlist API uses JSON Web Token (JWT). You can find more information about JWT [here](https://jwt.io/introduction/). All endpoints expect login and registration requires authorization. Clients must send the token in Authorization header:
+`Authorization: Bearer <YOUR-API-TOKEN>`
