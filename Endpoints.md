@@ -420,3 +420,25 @@ Content-Type: application/json; charset=utf-8
     }
 }
 ```
+
+### Delete a claim
+
+```
+DELETE /api/v1/claims/:claim_id
+```
+
+Example request:
+
+```
+DELETE /api/v1/claims/:claim_id HTTP/1.1
+Host: https://factlist.org
+Content-Type: multipart/form-data
+Authorization: Bearer <YOUR-API-TOKEN>
+```
+
+Example response:
+
+```
+HTTP/1.1 204 NO CONTENT
+Content-Type: application/json; charset=utf-8
+```
