@@ -1,3 +1,14 @@
 This wiki contains the documentation of Factlist API.
 
 All requests made to endpoints should start with https://factlist.org/api/v1
+
+## Contents
+
+- [Authorization](https://github.com/factlist/factlist-api/wiki/Authorization)
+- [Endpoints](https://github.com/factlist/factlist-api/wiki/Endpoints)
+  - [User Registration](https://github.com/factlist/factlist-api/wiki/Endpoints#user-registration)
+  - [User Authentication](https://github.com/factlist/factlist-api/wiki/Endpoints#user-authentication)
+  - [Posting a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#posting-a-claim)
+  - [List of claims](https://github.com/factlist/factlist-api/wiki/Endpoints#list-of-claims)
+  - [Get a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#get-a-claim)
+  - [Modify a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#modify-a-claim)
