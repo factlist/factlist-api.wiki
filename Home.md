@@ -13,3 +13,6 @@ All requests made to endpoints should start with https://factlist.org/api/v1
   - [Get a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#get-a-claim)
   - [Modify a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#modify-a-claim)
   - [Delete a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#delete-a-claim)
+  - [Post an evidence](https://github.com/factlist/factlist-api/wiki/Endpoints#post-an-evidence)
+  - [Modify an evidence](https://github.com/factlist/factlist-api/wiki/Endpoints#modify-an-evidence)
+  - [Delete an evidence](https://github.com/factlist/factlist-api/wiki/Endpoints#delete-an-evidence)
