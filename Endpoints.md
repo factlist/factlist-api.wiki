@@ -515,7 +515,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-### Modify and evidence
+### Modify an evidence
 
 ```
 PATCH /api/v1/evidences/:evidence_id
