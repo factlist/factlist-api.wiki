@@ -1,3 +1,16 @@
+## List of endpoints
+
+- [User Registration](#user-registration)
+- [User Authentication](#user-authentication)
+- [Posting a claim](#posting-a-claim)
+- [List of claims](#list-of-claims)
+- [Get a claim](#get-a-claim)
+- [Modify a claim](#modify-a-claim)
+- [Delete a claim](#delete-a-claim)
+- [Post an evidence](#post-an-evidence)
+- [Modify an evidence](#modify-an-evidence)
+- [Delete an evidence](#delete-an-evidence)
+
 ### User Registration
 
 ```
