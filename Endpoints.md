@@ -442,3 +442,75 @@ Example response:
 HTTP/1.1 204 NO CONTENT
 Content-Type: application/json; charset=utf-8
 ```
+
+### Post an evidence
+
+```
+POST /api/v1/evidences
+```
+
+Example request:
+
+```
+POST /api/v1/claims HTTP/1.1
+Host: https://factlist.org
+Content-Type: multipart/form-data
+Authorization: Bearer <YOUR-API-TOKEN>
+
+{
+    "evidence_links": ["http://www.bbc.com/news/world-asia-42999499"],
+    "evidence_text": "Thailand woman killed taking selfie on train tracks",
+    "evidence_status": true,
+    "user_id": 5
+}
+```
+
+Example response.
+
+```
+HTTP/1.1 201 OK
+Content-Type: application/json; charset=utf-8
+
+{
+    {
+    "ID": 36,
+    "CreatedAt": "2018-02-02T18:00:18.219394+03:00",
+    "UpdatedAt": "2018-02-02T18:00:18.219394+03:00",
+    "DeletedAt": null,
+    "user_id": 1,
+    "status": "true",
+    "text": "",
+    "Files": [
+        {
+            "ID": 48,
+            "CreatedAt": "2018-02-02T18:00:18.222347+03:00",
+            "UpdatedAt": "2018-02-02T18:00:18.222347+03:00",
+            "DeletedAt": null,
+            "type": "image/jpeg",
+            "user_id": 1,
+            "source": "https://s3.eu-central-1.amazonaws.com/factlist.org/uploads/photo_2017-11-17_16-14-20.jpg"
+        }
+    ],
+    "Links": [
+        {
+            "ID": 40,
+            "CreatedAt": "2018-02-02T18:00:18.225385+03:00",
+            "UpdatedAt": "2018-02-02T18:00:18.225385+03:00",
+            "DeletedAt": null,
+            "url": "www.evidencelinks.com",
+            "archive_url": "",
+            "user_id": 0
+        }
+    ],
+    "User": {
+        "ID": 0,
+        "CreatedAt": "0001-01-01T00:00:00Z",
+        "UpdatedAt": "0001-01-01T00:00:00Z",
+        "DeletedAt": null,
+        "username": "",
+        "email": "",
+        "password": ""
+    }
+    }
+}
+```
