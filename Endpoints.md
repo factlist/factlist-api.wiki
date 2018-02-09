@@ -355,6 +355,9 @@ Authorization: Bearer <YOUR-API-TOKEN>
 Example response:
 
 ```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
 {
     "ID": 12,
     "CreatedAt": "2018-02-02T17:50:19+03:00",
