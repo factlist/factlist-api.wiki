@@ -514,3 +514,69 @@ Content-Type: application/json; charset=utf-8
     }
 }
 ```
+
+### Modify and evidence
+
+```
+PATCH /api/v1/evidences/:evidence_id
+```
+
+Example request:
+
+```
+PATCH /api/v1/evidences/:evidence_id HTTP/1.1
+Host: https://factlist.org
+Content-Type: multipart/form-data
+Authorization: Bearer <YOUR-API-TOKEN>
+
+```
+
+Example response:
+
+```
+HTTP/1.1 201 OK
+Content-Type: application/json; charset=utf-8
+
+{
+    "ID": 0,
+    "CreatedAt": "0001-01-01T00:00:00Z",
+    "UpdatedAt": "2018-02-02T18:02:11.521408+03:00",
+    "DeletedAt": null,
+    "user_id": 1,
+    "status": "",
+    "text": "update  evidence text",
+    "Files": null,
+    "Links": null,
+    "User": {
+        "ID": 0,
+        "CreatedAt": "0001-01-01T00:00:00Z",
+        "UpdatedAt": "0001-01-01T00:00:00Z",
+        "DeletedAt": null,
+        "username": "",
+        "email": "",
+        "password": ""
+    }
+}
+```
+
+### Delete an evidence
+
+```
+DELETE /api/v1/evidences/:evidence_id
+```
+
+Example request:
+
+```
+DELETE /api/v1/evidences/:evidence_id HTTP/1.1
+Host: https://factlist.org
+Content-Type: application/json
+Authorization: Bearer <YOUR-API-TOKEN>
+```
+
+Example response:
+
+```
+HTTP/1.1 204 NO CONTENT
+Content-Type: application/json; charset=utf-8
+```
