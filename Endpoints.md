@@ -339,9 +339,81 @@ PATCH /api/v1/claims/:claim_id
 Example request:
 
 ```
+PATCH /api/v1/claims/:claim_id HTTP/1.1
+Host: https://factlist.org
+Content-Type: multipart/form-data
+Authorization: Bearer <YOUR-API-TOKEN>
+
+{
+    "evidence_links": [https://testevidencelink.com],
+    "evidence_status": true,
+    "evidence_text" "Example evidence text",
+    "user_id": 1 
+}
 ```
 
 Example response:
 
 ```
+{
+    "ID": 12,
+    "CreatedAt": "2018-02-02T17:50:19+03:00",
+    "UpdatedAt": "2018-02-02T17:50:53.296669+03:00",
+    "DeletedAt": null,
+    "user_id": 1,
+    "text": "example claim text",
+    "Files": null,
+    "Links": null,
+    "Evidences": [
+        {
+            "ID": 35,
+            "CreatedAt": "2018-02-02T17:50:53.298649+03:00",
+            "UpdatedAt": "2018-02-02T17:50:53.298649+03:00",
+            "DeletedAt": null,
+            "user_id": 1,
+            "status": "true",
+            "text": "example evidence text",
+            "Files": [
+                {
+                    "ID": 47,
+                    "CreatedAt": "2018-02-02T17:50:53.308393+03:00",
+                    "UpdatedAt": "2018-02-02T17:50:53.308393+03:00",
+                    "DeletedAt": null,
+                    "type": "image/png",
+                    "user_id": 1,
+                    "source": "https://s3.eu-central-1.amazonaws.com/factlist.org/uploads/Screen Shot 2018-01-31 at 16.16.44.png"
+                }
+            ],
+            "Links": [
+                {
+                    "ID": 39,
+                    "CreatedAt": "2018-02-02T17:50:53.304057+03:00",
+                    "UpdatedAt": "2018-02-02T17:50:53.304057+03:00",
+                    "DeletedAt": null,
+                    "url": "www.testevidencelink.com",
+                    "archive_url": "",
+                    "user_id": 1
+                }
+            ],
+            "User": {
+                "ID": 0,
+                "CreatedAt": "0001-01-01T00:00:00Z",
+                "UpdatedAt": "0001-01-01T00:00:00Z",
+                "DeletedAt": null,
+                "username": "",
+                "email": "",
+                "password": ""
+            }
+        }
+    ],
+    "User": {
+        "ID": 0,
+        "CreatedAt": "0001-01-01T00:00:00Z",
+        "UpdatedAt": "0001-01-01T00:00:00Z",
+        "DeletedAt": null,
+        "username": "",
+        "email": "",
+        "password": ""
+    }
+}
 ```
