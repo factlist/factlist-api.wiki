@@ -93,7 +93,7 @@ Content-Type: multipart/form-data
 Authorization: Token <YOUR-API-TOKEN>
 
 {
-    "claim_links": ["http://www.bbc.com/news/world-asia-42999499"],
+    "links": [{"link": "http://www.bbc.com/news/world-asia-42999499"}],
     "text": "Thailand woman killed taking selfie on train tracks",
 }
 ```
@@ -116,38 +116,6 @@ Content-Type: application/json; charset=utf-8
     'evidences': []
 }
 
-```
-
-#### Posting files with claims
-
-Since you can't send a file with JSON, API accepts files in another endpoint. You need to send the claim first, acquire the claim id and upload the image separately.
-
-`POST /api/v1/claims/:claim_id/files/`
-
-Example request:
-
-```
-POST /api/v1/claims/:claim_id/files/ HTTP/1.1
-Host: https://factlist.org
-Content-Type: multipart/form-data
-Authorization: Token <YOUR-API-TOKEN>
-
-{
-    "file": "The file you want to upload"
-}
-```
-
-Example response:
-
-```
-HTTP/1.1 201 OK
-Content-Type: application/json; charset=utf-8
-
-{
-    "file": "https://linktothe.file/file.txt",
-    "claim": 5,
-    "id": 2
-}
 ```
 
 ### List of claims
@@ -220,13 +188,14 @@ Content-Type: application/json; charset=utf-8
     'date_created': '2018-02-28T12:42:44.191315Z',
     'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
     'id': 9,
-    'claim_links': [],
+    'links': [],
     'user': {
         'id': 1,
         'email': 'enis@factlist.org',
         'username': 'enis'
     }
-    'evidences': []
+    'evidences': [],
+    'files': []
 }
 ```
 
@@ -248,7 +217,7 @@ Authorization: Token <YOUR-API-TOKEN>
     'date_created': '2018-02-28T12:42:44.191315Z',
     'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
     'id': 9,
-    'claim_links': [],
+    'links': [],
     'user': {
         'id': 1,
         'email': 'enis@factlist.org',
@@ -295,7 +264,8 @@ Content-Type: multipart/form-data
 Authorization: Token <YOUR-API-TOKEN>
 
 {
-    "evidence_links": ["http://www.bbc.com/news/world-asia-42999499"],
+    "links": ["http://www.bbc.com/news/world-asia-42999499"],
+    "files": []
     "evidence_text": "Thailand woman killed taking selfie on train tracks",
     "evidence_status": true,
     "user_id": 5
@@ -308,48 +278,31 @@ Example response.
 HTTP/1.1 201 OK
 Content-Type: application/json; charset=utf-8
 
-{
+[
     {
-    "ID": 36,
-    "CreatedAt": "2018-02-02T18:00:18.219394+03:00",
-    "UpdatedAt": "2018-02-02T18:00:18.219394+03:00",
-    "DeletedAt": null,
-    "user_id": 1,
-    "status": "true",
-    "text": "",
-    "Files": [
-        {
-            "ID": 48,
-            "CreatedAt": "2018-02-02T18:00:18.222347+03:00",
-            "UpdatedAt": "2018-02-02T18:00:18.222347+03:00",
-            "DeletedAt": null,
-            "type": "image/jpeg",
-            "user_id": 1,
-            "source": "https://s3.eu-central-1.amazonaws.com/factlist.org/uploads/photo_2017-11-17_16-14-20.jpg"
-        }
-    ],
-    "Links": [
-        {
-            "ID": 40,
-            "CreatedAt": "2018-02-02T18:00:18.225385+03:00",
-            "UpdatedAt": "2018-02-02T18:00:18.225385+03:00",
-            "DeletedAt": null,
-            "url": "www.evidencelinks.com",
-            "archive_url": "",
-            "user_id": 0
-        }
-    ],
-    "User": {
-        "ID": 0,
-        "CreatedAt": "0001-01-01T00:00:00Z",
-        "UpdatedAt": "0001-01-01T00:00:00Z",
-        "DeletedAt": null,
-        "username": "",
-        "email": "",
-        "password": ""
+        "id": 1,
+        "text": "Lorem",
+        "status": "true",
+        "created_at": "2018-03-03T18:05:22Z",
+        "user": {
+            "id": 1,
+            "email": "enis@bob.com",
+            "username": "enis"
+        },
+        "links": [
+            {
+                "link": "https://github.com/serafettin",
+                "id": 1
+            }
+        ],
+        "files": [
+            {
+                "file": "http://localhost:8001/media/files/claims/2018/03/03/octosetup-linux_i386.bin",
+                "id": 1
+            }
+        ]
     }
-    }
-}
+]
 ```
 
 ### Modify an evidence
@@ -375,24 +328,27 @@ HTTP/1.1 201 OK
 Content-Type: application/json; charset=utf-8
 
 {
-    "ID": 0,
-    "CreatedAt": "0001-01-01T00:00:00Z",
-    "UpdatedAt": "2018-02-02T18:02:11.521408+03:00",
-    "DeletedAt": null,
-    "user_id": 1,
-    "status": "",
-    "text": "update  evidence text",
-    "Files": null,
-    "Links": null,
-    "User": {
-        "ID": 0,
-        "CreatedAt": "0001-01-01T00:00:00Z",
-        "UpdatedAt": "0001-01-01T00:00:00Z",
-        "DeletedAt": null,
-        "username": "",
-        "email": "",
-        "password": ""
-    }
+    "id": 1,
+    "text": "Lorem",
+    "status": "true",
+    "created_at": "2018-03-03T18:05:22Z",
+    "user": {
+    "id": 1,
+    "email": "enis@bob.com",
+    "username": "enis"
+    },
+    "links": [
+        {
+            "link": "https://github.com/serafettin",
+            "id": 1
+        }
+    ],
+    "files": [
+        {
+            "file": "http://localhost:8001/media/files/claims/2018/03/03/test_files.bin",
+            "id": 1
+        }
+    ]
 }
 ```
 
