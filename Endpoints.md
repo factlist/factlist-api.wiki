@@ -208,7 +208,7 @@ Example request:
 GET /api/v1/claims/:claim_id HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
-Authorization: Bearer <YOUR-API-TOKEN>
+Authorization: Token <YOUR-API-TOKEN>
 ```
 
 Example response:
@@ -242,7 +242,7 @@ Example request:
 PATCH /api/v1/claims/:claim_id HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
-Authorization: Bearer <YOUR-API-TOKEN>
+Authorization: Token <YOUR-API-TOKEN>
 
 {
     "evidence_links": [https://testevidencelink.com],
@@ -333,7 +333,7 @@ Example request:
 DELETE /api/v1/claims/:claim_id HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
-Authorization: Bearer <YOUR-API-TOKEN>
+Authorization: Token <YOUR-API-TOKEN>
 ```
 
 Example response:
@@ -355,7 +355,7 @@ Example request:
 POST /api/v1/claims HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
-Authorization: Bearer <YOUR-API-TOKEN>
+Authorization: Token <YOUR-API-TOKEN>
 
 {
     "evidence_links": ["http://www.bbc.com/news/world-asia-42999499"],
@@ -427,7 +427,7 @@ Example request:
 PATCH /api/v1/evidences/:evidence_id HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
-Authorization: Bearer <YOUR-API-TOKEN>
+Authorization: Token <YOUR-API-TOKEN>
 
 ```
 
@@ -471,7 +471,7 @@ Example request:
 DELETE /api/v1/evidences/:evidence_id HTTP/1.1
 Host: https://factlist.org
 Content-Type: application/json
-Authorization: Bearer <YOUR-API-TOKEN>
+Authorization: Token <YOUR-API-TOKEN>
 ```
 
 Example response:
