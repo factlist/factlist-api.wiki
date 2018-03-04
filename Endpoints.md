@@ -266,9 +266,8 @@ Authorization: Token <YOUR-API-TOKEN>
 {
     "links": ["http://www.bbc.com/news/world-asia-42999499"],
     "files": []
-    "evidence_text": "Thailand woman killed taking selfie on train tracks",
-    "evidence_status": true,
-    "user_id": 5
+    "text": "Thailand woman killed taking selfie on train tracks",
+    "status": true,
 }
 ```
 
