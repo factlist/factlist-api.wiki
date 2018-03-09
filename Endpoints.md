@@ -190,7 +190,7 @@ Example response:
 }
 ```
 
-#### Filter user's claims
+### Filter user's claims
 
 ```
 GET /api/v1/claims/?filter=from:<username>
@@ -207,6 +207,7 @@ Authorization: Token <YOUR-API-TOKEN>
 
 Example response:
 
+```
 {
     "count": 1,
     "next": null,
@@ -231,7 +232,7 @@ Example response:
         }
     ]
 }
-
+```
 
 ### Get a claim
 
