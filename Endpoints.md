@@ -8,6 +8,7 @@
 - [Modify a claim](#modify-a-claim)
 - [Delete a claim](#delete-a-claim)
 - [Post an evidence](#post-an-evidence)
+- [Get an evidence](#get-an-evidence)
 - [Modify an evidence](#modify-an-evidence)
 - [Delete an evidence](#delete-an-evidence)
 
@@ -136,33 +137,100 @@ Authorization: Token <YOUR-API-TOKEN>
 Example response:
 
 ```
-[
+{
+    "count": 2,
+    "next": "http://localhost:8000/api/v1/claims/?limit=50&offset=50",
+    "previous": null,
+    "results": [
         {
-        "id": 4,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-        "user": {
-            "id": 4,
-            "email": "enis@bob.com",
-            "username": "enis"
+            "id": 1,
+            "text": "Uma thurman's car crash footage from Kill Bill",
+            "user": {
+                "id": 1,
+                "email": "serafettin@factlist.org",
+                "username": "serafettin"
+            },
+            "links": [],
+            "created_at": "2018-03-04T15:25:53.782821Z",
+            "updated_at": null,
+            "deleted_at": null,
+            "files": [
+                {
+                    "file": "http://localhost:8000/api/v1/claims/http%3A/pics.imcdb.org/0is269/killbill2karmannghia6.3438.jpg",
+                    "id": 1
+                }
+            ],
+            "true_count": 1,
+            "false_count": 0,
+            "inconclusive_count": 0
         },
-        "claim_links": [],
-        "date_created": "2018-02-22T14:07:52.658847Z",
-        "evidences": []
-    },
-    {
-        "id": 5,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-        "user": {
-            "id": 4,
-            "email": "enis@bob.com",
-            "username": "enis"
+        {
+            "id": 2,
+            "text": "Women need more sleep than men",
+            "user": {
+                "id": 1,
+                "email": "serafettin@factlist.org",
+                "username": "serafettin"
+            },
+            "links": [],
+            "created_at": "2018-03-04T15:25:53.842122Z",
+            "updated_at": null,
+            "deleted_at": null,
+            "files": [
+                {
+                    "file": "http://localhost:8000/api/v1/claims/https%3A/www.helpguide.org/images/sleep/sleeping-woman-500.jpg",
+                    "id": 2
+                }
+            ],
+            "true_count": 0,
+            "false_count": 1,
+            "inconclusive_count": 0
         },
-        "claim_links": [],
-        "date_created": "2018-02-22T14:07:56.126445Z",
-        "evidences": []
-    }
-]
+}
 ```
+
+#### Filter user's claims
+
+```
+GET /api/v1/claims/?filter=from:<username>
+```
+
+Example request:
+
+```
+GET /api/v1/claims/?filter=from:enisbt HTTP/1.1
+Host: https://factlist.org
+Content-Type: multipart/form-data
+Authorization: Token <YOUR-API-TOKEN>
+```
+
+Example response:
+
+{
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "id": 293,
+            "text": "Test claim",
+            "user": {
+                "id": 2,
+                "email": "enis@bob.com",
+                "username": "enis"
+            },
+            "links": [],
+            "created_at": "2018-03-09T10:38:19.469924Z",
+            "updated_at": null,
+            "deleted_at": null,
+            "files": [],
+            "true_count": 0,
+            "false_count": 0,
+            "inconclusive_count": 0
+        }
+    ]
+}
+
 
 ### Get a claim
 
@@ -176,7 +244,6 @@ Example request:
 GET /api/v1/claims/:claim_id HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
-Authorization: Token <YOUR-API-TOKEN>
 ```
 
 Example response:
