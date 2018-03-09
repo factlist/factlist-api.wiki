@@ -9,7 +9,8 @@
 - [Modify a claim](#modify-a-claim)
 - [Delete a claim](#delete-a-claim)
 - [Post an evidence](#post-an-evidence)
-- [Get an evidence](#get-list-of-evidences-of-a-claim)
+- [Get list of evidences of a claim](#get-list-of-evidences-of-a-claim)
+- [Get an evidence](#get-an-evidence)
 - [Modify an evidence](#modify-an-evidence)
 - [Delete an evidence](#delete-an-evidence)
 
@@ -381,7 +382,7 @@ GET /api/v1/claims/:claim_id/evidences/
 Example request:
 
 ```
-GET /api/v1/claims/ HTTP/1.1
+GET /api/v1/claims/:claim_id/evidences/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: application/json
 ```
@@ -420,6 +421,50 @@ Vary: Accept
             "files": []
         }
     ]
+}
+```
+
+### Get an evidence
+
+```
+GET /api/v1/claims/:claim_id/evidences/:evidence_id/
+```
+
+Example request:
+
+```
+GET /api/v1/claims/:claim_id/evidences/:evidence_id/ HTTP/1.1
+Host: https://factlist.org
+Content-Type: application/json
+```
+
+Example response:
+
+```
+HTTP 200 OK
+Allow: GET, PUT, PATCH, DELETE, HEAD, OPTIONS
+Content-Type: application/json
+Vary: Accept
+
+{
+    "id": 3,
+    "text": "The footage of the unusual cloud formation was originally shot in the Canadian town of Grand Falls, New Brunswick and posted online on 1 August 2011 by Denis Laforge.",
+    "status": "false",
+    "created_at": "2017-12-28T00:00:00Z",
+    "updated_at": null,
+    "deleted_at": null,
+    "user": {
+        "id": 1,
+        "email": "serafettin@factlist.org",
+        "username": "serafettin"
+    },
+    "links": [
+        {
+            "link": "https://www.youtube.com/watch?v=gdg6WU_aqWE",
+            "id": 3
+        }
+    ],
+    "files": []
 }
 ```
 
