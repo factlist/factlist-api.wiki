@@ -5,6 +5,7 @@
 - [Posting a claim](#posting-a-claim)
 - [List of claims](#list-of-claims)
 - [Get a claim](#get-a-claim)
+- [Filter user's claims](#filter-users-claims)
 - [Modify a claim](#modify-a-claim)
 - [Delete a claim](#delete-a-claim)
 - [Post an evidence](#post-an-evidence)
