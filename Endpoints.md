@@ -132,7 +132,6 @@ Example request:
 GET /api/v1/claims/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
-Authorization: Token <YOUR-API-TOKEN>
 ```
 
 Example response:
@@ -321,13 +320,13 @@ Content-Type: application/json; charset=utf-8
 ### Post an evidence
 
 ```
-POST /api/v1/evidences
+POST /api/v1/claims/:claim_id/evidences/
 ```
 
 Example request:
 
 ```
-POST /api/v1/claims HTTP/1.1
+POST /api/v1/claims/:claim_id/evidences/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
 Authorization: Token <YOUR-API-TOKEN>
@@ -373,16 +372,67 @@ Content-Type: application/json; charset=utf-8
 ]
 ```
 
-### Modify an evidence
+### Get list of evidences of a claim
 
 ```
-PATCH /api/v1/evidences/:evidence_id
+GET /api/v1/claims/:claim_id/evidences/
 ```
 
 Example request:
 
 ```
-PATCH /api/v1/evidences/:evidence_id HTTP/1.1
+GET /api/v1/claims/ HTTP/1.1
+Host: https://factlist.org
+Content-Type: application/json
+```
+
+Example response:
+
+```
+HTTP 200 OK
+Allow: GET, POST, HEAD, OPTIONS
+Content-Type: application/json
+Vary: Accept
+
+{
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "id": 3,
+            "text": "The footage of the unusual cloud formation was originally shot in the Canadian town of Grand Falls, New Brunswick and posted online on 1 August 2011 by Denis Laforge.",
+            "status": "false",
+            "created_at": "2017-12-28T00:00:00Z",
+            "updated_at": null,
+            "deleted_at": null,
+            "user": {
+                "id": 1,
+                "email": "serafettin@factlist.org",
+                "username": "serafettin"
+            },
+            "links": [
+                {
+                    "link": "https://www.youtube.com/watch?v=gdg6WU_aqWE",
+                    "id": 3
+                }
+            ],
+            "files": []
+        }
+    ]
+}
+```
+
+### Modify an evidence
+
+```
+PATCH /api/v1/claims/:claim_id/evidences/:evidence_id/
+```
+
+Example request:
+
+```
+PATCH /api/v1/claims/:claim_id/evidences/:evidence_id/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: multipart/form-data
 Authorization: Token <YOUR-API-TOKEN>
@@ -423,13 +473,13 @@ Content-Type: application/json; charset=utf-8
 ### Delete an evidence
 
 ```
-DELETE /api/v1/evidences/:evidence_id
+DELETE /api/v1/claims/:claim_id/evidences/:evidence_id/
 ```
 
 Example request:
 
 ```
-DELETE /api/v1/evidences/:evidence_id HTTP/1.1
+DELETE /api/v1/claims/:claim_id/evidences/:evidence_id/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: application/json
 Authorization: Token <YOUR-API-TOKEN>
