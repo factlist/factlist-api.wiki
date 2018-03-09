@@ -9,7 +9,7 @@
 - [Modify a claim](#modify-a-claim)
 - [Delete a claim](#delete-a-claim)
 - [Post an evidence](#post-an-evidence)
-- [Get an evidence](#get-an-evidence)
+- [Get an evidence](#get-list-of-evidences-of-a-claim)
 - [Modify an evidence](#modify-an-evidence)
 - [Delete an evidence](#delete-an-evidence)
 
