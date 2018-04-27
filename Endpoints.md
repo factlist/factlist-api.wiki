@@ -17,13 +17,13 @@
 ### User Registration
 
 ```
-POST /api/v1/register/
+POST /api/v1/users/register/
 ```
 
 Example request:
 
 ```
-POST /api/v1/register/ HTTP/1.1
+POST /api/v1/users/register/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: application/json
 
@@ -51,13 +51,13 @@ Content-Type: application/json; charset=utf-8
 ### User Authentication
 
 ```
-POST /api/v1/login/
+POST /api/v1/users/login/
 ```
 
 Example request:
 
 ```
-POST /api/v1/login/ HTTP/1.1
+POST /api/v1/users/login/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: application/json
 
@@ -98,6 +98,7 @@ Authorization: Token <YOUR-API-TOKEN>
 {
     "links": [{"link": "http://www.bbc.com/news/world-asia-42999499"}],
     "text": "Thailand woman killed taking selfie on train tracks",
+    "files": []
 }
 ```
 
