@@ -337,7 +337,7 @@ Authorization: Token <YOUR-API-TOKEN>
     "links": ["http://www.bbc.com/news/world-asia-42999499"],
     "files": []
     "text": "Thailand woman killed taking selfie on train tracks",
-    "status": true,
+    "conclusion": true,
 }
 ```
 
@@ -351,7 +351,7 @@ Content-Type: application/json; charset=utf-8
     {
         "id": 1,
         "text": "Lorem",
-        "status": "true",
+        "conclusion": "true",
         "created_at": "2018-03-03T18:05:22Z",
         "user": {
             "id": 1,
@@ -404,7 +404,7 @@ Vary: Accept
         {
             "id": 3,
             "text": "The footage of the unusual cloud formation was originally shot in the Canadian town of Grand Falls, New Brunswick and posted online on 1 August 2011 by Denis Laforge.",
-            "status": "false",
+            "conclusion": "false",
             "created_at": "2017-12-28T00:00:00Z",
             "updated_at": null,
             "deleted_at": null,
@@ -450,7 +450,7 @@ Vary: Accept
 {
     "id": 3,
     "text": "The footage of the unusual cloud formation was originally shot in the Canadian town of Grand Falls, New Brunswick and posted online on 1 August 2011 by Denis Laforge.",
-    "status": "false",
+    "conclusion": "false",
     "created_at": "2017-12-28T00:00:00Z",
     "updated_at": null,
     "deleted_at": null,
@@ -494,7 +494,7 @@ Content-Type: application/json; charset=utf-8
 {
     "id": 1,
     "text": "Lorem",
-    "status": "true",
+    "conclusion": "true",
     "created_at": "2018-03-03T18:05:22Z",
     "user": {
     "id": 1,
