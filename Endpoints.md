@@ -81,6 +81,26 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+### Change user password
+
+```
+POST /api/v1/users/password/
+```
+
+Example request:
+
+```
+POST /api/v1/users/password/ HTTP/1.1
+Host: https://factlist.org
+Content-Type: application/json
+Authorization: Token <YOUR-API-TOKEN>
+
+{
+    current_password: "current_password",
+    new_password: "new_password"
+}
+```
+
 ### Posting a claim
 
 ```
