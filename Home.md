@@ -8,6 +8,8 @@ All requests made to endpoints should start with https://factlist.org/api/v1
 - [Endpoints](https://github.com/factlist/factlist-api/wiki/Endpoints)
   - [User Registration](https://github.com/factlist/factlist-api/wiki/Endpoints#user-registration)
   - [User Authentication](https://github.com/factlist/factlist-api/wiki/Endpoints#user-authentication)
+  - [Change user password](https://github.com/factlist/factlist-api/wiki/Endpoints#change-user-password)
+  - [Get another user's profile](https://github.com/factlist/factlist-api/wiki/Endpoints#get-another-users-profile)
   - [Posting a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#posting-a-claim)
   - [List of claims](https://github.com/factlist/factlist-api/wiki/Endpoints#list-of-claims)
   - [Get a claim](https://github.com/factlist/factlist-api/wiki/Endpoints#get-a-claim)
