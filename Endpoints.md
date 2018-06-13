@@ -110,7 +110,7 @@ Example response:
 }
 ```
 
-`NOTE:` For claims of the user, you should make request like this `http://factlist.org/api/v1/claims/?filter=from:username` For the docs head over to: 
+`NOTE:` For claims of the user, you should make request like this `http://factlist.org/api/v1/claims/?filter=from:username` For the docs head over to: [List of claims](#list-of-claims)
 
 
 ### Change user password
