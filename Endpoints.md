@@ -3,6 +3,7 @@
 - [User Registration](#user-registration)
 - [User Authentication](#user-authentication)
 - [Change user password](#change-user-password)
+- [Get another user's profile]
 - [Posting a claim](#posting-a-claim)
 - [List of claims](#list-of-claims)
 - [Get a claim](#get-a-claim)
@@ -81,6 +82,36 @@ Content-Type: application/json; charset=utf-8
     "token": "example_token"
 }
 ```
+
+### Get another user's profile
+
+```
+GET /api/v1/users/:username/
+```
+
+Example request:
+
+```
+GET /api/v1/users/login/ HTTP/1.1
+Host: https://factlist.org
+Content-Type: application/json
+```
+
+Example response:
+
+```
+{
+    "id": 7,
+    "username": "enis",
+    "name": "Enis B. Tuysu",
+    "bio": "bio",
+    "claim_count": 105,
+    "avatar": null
+}
+```
+
+`NOTE:` For claims of the user, you should make request like this `http://factlist.org/api/v1/claims/?filter=from:username` For the docs head over to: 
+
 
 ### Change user password
 
