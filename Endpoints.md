@@ -92,7 +92,7 @@ GET /api/v1/users/:username/
 Example request:
 
 ```
-GET /api/v1/users/login/ HTTP/1.1
+GET /api/v1/users/enis/ HTTP/1.1
 Host: https://factlist.org
 Content-Type: application/json
 ```
